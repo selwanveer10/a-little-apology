@@ -1,0 +1,367 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Little Apology 🌸</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Georgia, serif;
+            background: linear-gradient(
+                135deg, #ffe4ef, #e9ddff, #fff0f5
+            );
+            padding: 20px;
+        }
+
+        .flower {
+            position: fixed;
+            font-size: 25px;
+            animation: float 5s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        .f1 { top: 12%; left: 12%; }
+        .f2 { top: 25%; right: 12%; animation-delay: 1s; }
+        .f3 { bottom: 15%; left: 18%; animation-delay: 2s; }
+        .f4 { bottom: 20%; right: 15%; animation-delay: 3s; }
+
+        .card {
+            width: 100%;
+            max-width: 440px;
+            padding: 40px 25px;
+            text-align: center;
+            background: rgba(255,255,255,0.8);
+            border: 1px solid white;
+            border-radius: 28px;
+            box-shadow: 0 15px 50px rgba(160,110,170,0.15);
+            animation: appear 1.5s ease;
+        }
+
+        .main-flower {
+            font-size: 60px;
+            margin-bottom: 20px;
+            animation: float 3s infinite ease-in-out;
+        }
+
+        h1 {
+            color: #b276a5;
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            color: #947cb8;
+            font-size: 24px;
+            font-weight: normal;
+        }
+
+        .language-box {
+            margin: 22px 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .language-box label {
+            display: block;
+            color: #947cb8;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        select {
+            padding: 11px 18px;
+            border-radius: 20px;
+            border: 1px solid #d9b4df;
+            background: white;
+            color: #947cb8;
+            font-size: 14px;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .message {
+            color: #83758c;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.9;
+            margin: 20px 0;
+            white-space: pre-line;
+        }
+
+        button {
+            background: linear-gradient(100deg, #d99abd, #aa94d4);
+            color: white;
+            border: none;
+            padding: 15px 28px;
+            border-radius: 30px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px #d7b3df;
+        }
+
+        #apology {
+            display: none;
+            margin-top: 25px;
+            animation: appear 1s ease;
+        }
+
+        .signature {
+            color: #b276a5;
+            font-size: 17px;
+            margin-top: 15px;
+        }
+
+        footer {
+            margin-top: 25px;
+            color: #a38ca9;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="flower f1">🌸</div>
+    <div class="flower f2">🦋</div>
+    <div class="flower f3">🌷</div>
+    <div class="flower f4">✨</div>
+
+    <main class="card">
+
+        <div class="main-flower">💐</div>
+
+        <h1>A Little Apology</h1>
+        <h2>For Shivi Ji</h2>
+
+        <div class="language-box">
+            <label for="language" id="languageLabel">
+                Choose your language 🌸
+            </label>
+
+            <select id="language">
+                <option value="en">English</option>
+                <option value="hi">हिन्दी</option>
+                <option value="pa">ਪੰਜਾਬੀ</option>
+            </select>
+        </div>
+
+        <p class="message" id="intro"></p>
+
+        <button id="openButton" type="button">
+            Open My Little Note ♡
+        </button>
+
+        <div id="apology">
+
+            <h2 id="apologyHeading"></h2>
+
+            <p class="message" id="apologyMessage"></p>
+
+            <p class="signature" id="signature"></p>
+
+        </div>
+
+        <footer id="footer"></footer>
+
+    </main>
+
+    <script>
+
+        const translations = {
+
+            en: {
+                intro: `Sometimes, words aren't enough
+to express what we truly mean.
+
+So, I created this little space
+to say something from my heart.`,
+
+                button: "Open My Little Note ♡",
+
+                heading: "A Small Message for You 💗",
+
+                message: `I know I messed up, and I'm genuinely sorry.
+
+I asked you how you would console me
+if I ignored you, and then I actually
+did the very thing I shouldn't have done.
+
+I shouldn't have treated your friendship
+like a test.
+
+You didn't deserve that.
+
+I'm not expecting you to forgive me
+immediately. I just wanted you to know
+that your friendship matters to me.
+
+I'm truly sorry. 🌸`,
+
+                signature: "Your friend, Veer ♡",
+
+                footer: "Made with sincerity and friendship 🌷",
+
+                label: "Choose your language 🌸"
+            },
+
+            hi: {
+                intro: `कभी-कभी शब्द हमारी भावनाओं
+को व्यक्त करने के लिए काफी नहीं होते।
+
+इसलिए मैंने यह छोटी-सी जगह बनाई है,
+ताकि अपने दिल की बात कह सकूँ।`,
+
+                button: "मेरा छोटा सा संदेश पढ़ें ♡",
+
+                heading: "आपके लिए एक छोटा सा संदेश 💗",
+
+                message: `मुझे पता है कि मुझसे गलती हुई है,
+और मैं दिल से माफ़ी चाहता हूँ।
+
+मैंने तुमसे पूछा था कि अगर मैं तुम्हें
+नज़रअंदाज़ करूँ तो तुम मुझे कैसे मनाओगी,
+लेकिन फिर मैंने खुद वही गलती कर दी।
+
+मुझे तुम्हारी दोस्ती को एक परीक्षा
+की तरह नहीं लेना चाहिए था।
+
+तुम इसके लायक नहीं थीं।
+
+मैं तुमसे तुरंत माफ़ करने की उम्मीद नहीं करता।
+बस तुम्हें बताना चाहता हूँ कि
+तुम्हारी दोस्ती मेरे लिए मायने रखती है।
+
+मुझे सच में माफ़ कर दो। 🌸`,
+
+                signature: "तुम्हारा दोस्त, वीर ♡",
+
+                footer: "सच्चाई और दोस्ती के साथ बनाया गया 🌷",
+
+                label: "अपनी भाषा चुनें 🌸"
+            },
+
+            pa: {
+                intro: `ਕਈ ਵਾਰ ਸ਼ਬਦ ਸਾਡੀਆਂ ਭਾਵਨਾਵਾਂ
+ਨੂੰ ਬਿਆਨ ਕਰਨ ਲਈ ਕਾਫ਼ੀ ਨਹੀਂ ਹੁੰਦੇ।
+
+ਇਸ ਲਈ ਮੈਂ ਆਪਣੇ ਦਿਲ ਦੀ ਗੱਲ ਕਹਿਣ ਲਈ
+ਇਹ ਛੋਟੀ ਜਿਹੀ ਜਗ੍ਹਾ ਬਣਾਈ ਹੈ।`,
+
+                button: "ਮੇਰਾ ਛੋਟਾ ਜਿਹਾ ਸੁਨੇਹਾ ਪੜ੍ਹੋ ♡",
+
+                heading: "ਤੁਹਾਡੇ ਲਈ ਇੱਕ ਛੋਟਾ ਜਿਹਾ ਸੁਨੇਹਾ 💗",
+
+                message: `ਮੈਨੂੰ ਪਤਾ ਹੈ ਕਿ ਮੇਰੇ ਤੋਂ ਗਲਤੀ ਹੋਈ ਹੈ,
+ਅਤੇ ਮੈਂ ਦਿਲੋਂ ਮਾਫ਼ੀ ਮੰਗਦਾ ਹਾਂ।
+
+ਮੈਂ ਤੁਹਾਨੂੰ ਪੁੱਛਿਆ ਸੀ ਕਿ ਜੇ ਮੈਂ ਤੁਹਾਨੂੰ
+ਨਜ਼ਰਅੰਦਾਜ਼ ਕਰਾਂ ਤਾਂ ਤੁਸੀਂ ਮੈਨੂੰ ਕਿਵੇਂ ਮਨਾਓਗੇ,
+ਪਰ ਫਿਰ ਮੈਂ ਖੁਦ ਉਹੀ ਗਲਤੀ ਕਰ ਬੈਠਾ।
+
+ਮੈਨੂੰ ਤੁਹਾਡੀ ਦੋਸਤੀ ਨੂੰ ਇੱਕ ਇਮਤਿਹਾਨ
+ਵਾਂਗ ਨਹੀਂ ਲੈਣਾ ਚਾਹੀਦਾ ਸੀ।
+
+ਤੁਸੀਂ ਇਸ ਦੇ ਹੱਕਦਾਰ ਨਹੀਂ ਸੀ।
+
+ਮੈਂ ਤੁਹਾਡੇ ਤੋਂ ਤੁਰੰਤ ਮਾਫ਼ੀ ਦੀ ਉਮੀਦ ਨਹੀਂ ਕਰਦਾ।
+ਮੈਂ ਬਸ ਤੁਹਾਨੂੰ ਦੱਸਣਾ ਚਾਹੁੰਦਾ ਹਾਂ ਕਿ
+ਤੁਹਾਡੀ ਦੋਸਤੀ ਮੇਰੇ ਲਈ ਬਹੁਤ ਮਾਇਨੇ ਰੱਖਦੀ ਹੈ।
+
+ਮੈਨੂੰ ਸੱਚਮੁੱਚ ਮਾਫ਼ ਕਰ ਦਿਓ। 🌸`,
+
+                signature: "ਤੁਹਾਡਾ ਦੋਸਤ, ਵੀਰ ♡",
+
+                footer: "ਦਿਲੋਂ ਅਤੇ ਦੋਸਤੀ ਨਾਲ ਬਣਾਇਆ ਗਿਆ 🌷",
+
+                label: "ਆਪਣੀ ਭਾਸ਼ਾ ਚੁਣੋ 🌸"
+            }
+
+        };
+
+        const languageSelect = document.getElementById("language");
+
+        function updateLanguage() {
+
+            const selectedLanguage = languageSelect.value;
+
+            const text = translations[selectedLanguage];
+
+            document.getElementById("intro").textContent = text.intro;
+
+            document.getElementById("openButton").textContent = text.button;
+
+            document.getElementById("apologyHeading").textContent = text.heading;
+
+            document.getElementById("apologyMessage").textContent = text.message;
+
+            document.getElementById("signature").textContent = text.signature;
+
+            document.getElementById("footer").textContent = text.footer;
+
+            document.getElementById("languageLabel").textContent = text.label;
+
+            document.documentElement.lang = selectedLanguage;
+        }
+
+        function showNote() {
+
+            document.getElementById("apology").style.display = "block";
+
+        }
+
+        languageSelect.addEventListener("change", updateLanguage);
+
+        document.getElementById("openButton").addEventListener("click", showNote);
+
+        // Set English as the default language
+        updateLanguage();
+
+    </script>
+
+</body>
+</html>
